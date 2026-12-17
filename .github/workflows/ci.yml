@@ -12,7 +12,8 @@ jobs:
   test:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      # v6.1+ detects SHA-256 repositories (actions/checkout#2439); v4 fails to fetch them
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
