@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ditado"
+dynamic = ["version"]
+description = "Offline, privacy-first push-to-talk dictation for Windows, powered by faster-whisper."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vitor Chantres" }]
+requires-python = ">=3.12"
+keywords = ["whisper", "speech-to-text", "dictation", "offline", "privacy", "windows"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "faster-whisper==1.2.1",
+    # faster-whisper 1.2.1 breaks with av>=16 ("unexpected keyword argument 'metadata_errors'")
+    "av>=11,<16",
+    "sounddevice>=0.5,<0.6",
+    "pynput>=1.8,<2",
+    "numpy>=2,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "pip-audit>=2.7"]
+
+[project.scripts]
+ditado = "ditado.cli:main"
+
+[project.urls]
+Repository = "https://github.com/VitorChantres/ditado-fw"
+
+[tool.setuptools.dynamic]
+version = { attr = "ditado.__version__" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

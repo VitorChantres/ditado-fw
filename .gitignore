@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ditado-fw: nenhum áudio ou modelo deve ir para o repositório
+*.wav
+*.mp3
+*.ogg
+*.opus
+*.m4a
+*.flac
+*.webm
+*.aac
+models/
+*.bin
